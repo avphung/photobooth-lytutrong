@@ -552,3 +552,12 @@ body.shooting .help-chip { display: none; }
 }
 /* bản Xuân: hoa rơi nhẹ trên màn hình chụp */
 #fallLayer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 5; }
+/* chọn hiệu ứng rơi ở trang chính */
+.fx-pick { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; max-width: min(760px, 94vw); position: relative; z-index: 6; }
+.fx-title { width: 100%; text-align: center; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.fx-btn { background: rgba(255, 255, 255, .07); color: var(--cream); border: 1px solid rgba(242, 183, 5, .35); border-radius: 999px; padding: 6px 12px; font: 600 13px var(--sans); cursor: pointer; }
+.fx-btn span { font-size: 15px; }
+.fx-btn:hover { border-color: var(--gold); }
+.fx-btn.on { background: var(--gold); color: #3f0912; border-color: var(--gold); }
+@media (max-width: 700px) { .fx-btn { padding: 4px 9px; font-size: 11px; } .fx-title { font-size: 10px; } }
+@media (orientation: landscape) and (max-height: 560px) { .home-inner > .fx-pick { grid-column: 1; justify-self: center; margin-top: 4px; gap: 4px; } .fx-title { display: none; } }

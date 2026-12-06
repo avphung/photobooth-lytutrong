@@ -2,8 +2,15 @@
    SỐ PHIÊN BẢN & LỊCH SỬ CẬP NHẬT
    Mỗi lần đưa lên web: tăng APP_VERSION và thêm 1 mục lên ĐẦU danh sách.
    ========================================================= */
-window.APP_VERSION = '1.1.0';
+window.APP_VERSION = '1.2.0';
 window.CHANGELOG = [
+  {
+    v: '1.2.0', date: '06/12/2026', items: [
+      'Khách tự chọn hiệu ứng ngay ở trang chính: Mai & đào, Hoa mai, Hoa đào, Trái tim, Lì xì, Kim tuyến, Lấp lánh, hoặc Để nguyên.',
+      'Hiệu ứng đã chọn hiện ngay trên trang chính để xem trước, rơi chậm khi chụp và được in vào ảnh.',
+      'Xong mỗi lượt, hiệu ứng trở về kiểu mặc định (đặt trong Cài đặt ⚙).',
+    ],
+  },
   {
     v: '1.1.0', date: '06/12/2026', items: [
       'Hiệu ứng hoa mai vàng, hoa đào hồng rơi chậm, nhẹ nhàng trên màn hình chụp; hoa cũng được in vào ảnh đúng chỗ đang thấy.',

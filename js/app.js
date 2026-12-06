@@ -1387,7 +1387,25 @@
     S.doneTimer = setInterval(() => { n--; upd(); if (n <= 0) goHome(); }, 1000);
   }
 
+  /* ---------- hiệu ứng rơi: khách chọn ở trang chính, xong lượt thì về mặc định ---------- */
+  const fxMode = () => S.fx || settings.fallFx || 'mix';
+  function renderFxPick() {
+    const box = $('#fxPick');
+    if (!box || !window.FallFx) return;
+    box.innerHTML = '<span class="fx-title">Hiệu ứng khi chụp</span>';
+    const cur = fxMode();
+    FallFx.MODES.forEach((m) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fx-btn' + (m.id === cur ? ' on' : '');
+      b.innerHTML = `<span>${m.icon}</span> ${m.label}`;
+      b.onclick = (e) => { e.stopPropagation(); S.fx = m.id; renderFxPick(); };
+      box.append(b);
+    });
+  }
+
   function goHome() {
+    if (S.screen === 'done' || S.screen === 'settings') { S.fx = null; renderFxPick(); } // khách mới → hiệu ứng mặc định
     S.abort = true;
     clearInterval(S.doneTimer);
     $('#countdown').textContent = '';
@@ -1484,6 +1502,7 @@
     if (['captureMode', 'liveSource', 'mirrorLive', 'dccUrl'].includes(k)) { S.liveAlive = false; applyLiveMode(); }
     if (k === 'eventName' || k === 'eventDate' || k === 'xuDoan') { renderSettingsFrames(); refreshHome(); }
     if (k === 'frameId') renderSettingsFrames();
+    if (k === 'fallFx') { S.fx = null; renderFxPick(); }
     if (k === 'price4' || k === 'price8') refreshHome();
     if (k === 'music' || k === 'sfx' || k === 'musicVol') { applySound(); updateMusicBtn(); }
     if (k === 'gdUrl') { GD.folderUrl = ''; GD.checked = ''; gdUpdateStatus(); }
@@ -1681,13 +1700,16 @@
 
     bind();
     applyLiveMode();
-    if (window.FallFx) FallFx.init({ // bản Xuân: hoa rơi nhẹ trên màn hình chụp
-      mode: () => settings.fallFx || 'mix',
-      enabled: () => S.screen === 'shoot' && !document.body.classList.contains('live-dcc') && settings.captureMode !== 'dcc',
-      getVideo: () => $('#live'),
-      isMirrored: () => !!settings.mirrorLive,
-      photoMirrored: () => !!settings.mirrorPhoto,
-    });
+    if (window.FallFx) { // bản Xuân: hiệu ứng rơi nhẹ (hoa, tim, lì xì…) — khách tự chọn ở trang chính
+      FallFx.init({
+        mode: fxMode,
+        enabled: () => (S.screen === 'shoot' || S.screen === 'home') && !document.body.classList.contains('live-dcc') && settings.captureMode !== 'dcc',
+        getVideo: () => $('#live'),
+        isMirrored: () => !!settings.mirrorLive,
+        photoMirrored: () => !!settings.mirrorPhoto,
+      });
+      renderFxPick();
+    }
     if (false && window.BookLens) { // bản Xuân: tắt hẳn hiệu ứng đồ chơi
       BookLens.init({
         enabled: () => settings.arBook !== false && !document.body.classList.contains('live-dcc') && !(S.stream && S.stream._demo),
