@@ -255,7 +255,7 @@
     const w = c.measureText(SCHOOL).width;
     c.fillText(SCHOOL, 603, 548);
     c.letterSpacing = '0px';
-    star(c, 600 - w / 2 - 32, 536, 16, T.eyeCol); star(c, 600 + w / 2 + 32, 536, 16, T.eyeCol); // 2 ngôi sao cùng màu chữ (thay bông hoa màu)
+    flower(c, 600 - w / 2 - 34, 536, 15, T.eyeFlower || 'mai'); flower(c, 600 + w / 2 + 34, 536, 15, T.eyeFlower || 'mai');
     c.restore();
   }
   function ribbon(c, T) {
@@ -593,7 +593,7 @@
         await save('assets/frames/' + file, await blob(cv, 'image/png'));
         await save('assets/frames/' + th, await blob(thumb(cv, T), 'image/jpeg', 0.86));
       }
-      manifest.push({ file, v: 2, thumb: th, name: T.name, group: 'xuan20', slots: SLOTS, label: { y: LABEL.y, w: LABEL.w, size: LABEL.size, color: T.label } });
+      manifest.push({ file, v: 1, thumb: th, name: T.name, group: 'xuan20', slots: SLOTS, label: { y: LABEL.y, w: LABEL.w, size: LABEL.size, color: T.label } });
       await new Promise((res) => setTimeout(res, 0));
     }
     const txt = '[\n' + manifest.map((o) => '  ' + JSON.stringify(o)).join(',\n') + '\n]\n';
