@@ -813,6 +813,7 @@
    * để bấm In là máy Epson in ngay, không hiện hộp thoại in của trình duyệt.
    */
   async function switchToLocalStation() {
+    return; // bản Xuân: KHÔNG tự chuyển sang trạm in trên laptop (trạm in đang chạy bản Giáng Sinh)
     if (/^(localhost|127\.|\[::1\])/.test(location.hostname) || location.protocol === 'file:') return;
     try {
       const ctl = new AbortController();
@@ -1053,7 +1054,7 @@
   }
 
   /** trang xem ảnh của khách: VIEW_BASE#<mã> chỉ hiện đúng ảnh có mã đó (link ngắn → mã QR thưa, dễ quét) */
-  const VIEW_BASE = 'https://avphung.github.io/photobooth/v/';
+  const VIEW_BASE = 'https://avphung.github.io/photobooth-lytutrong/v/';
 
   /** mã ngẫu nhiên 10 chữ/số cho mỗi lần in (gắn vào tên file trên Drive) */
   function photoCode() {
@@ -1210,7 +1211,7 @@
   }
 
   function shareSetupLink() {
-    const u = new URL('https://avphung.github.io/photobooth/');
+    const u = new URL('https://avphung.github.io/photobooth-lytutrong/');
     u.searchParams.set('gd', gdUrl());
     if ((settings.shareUrl || '').trim()) u.searchParams.set('share', settings.shareUrl.trim());
     return u.href;

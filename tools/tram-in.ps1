@@ -1,4 +1,4 @@
-﻿param([int]$Port = 8686, [string]$Printer = '', [switch]$NoRun)
+param([int]$Port = 8686, [string]$Printer = '', [switch]$NoRun)
 # ==========================================================
 #  TRAM IN PHOTOBOOTH
 #  - Phuc vu app cho dien thoai qua Wi-Fi: http://<IP-laptop>:8686
@@ -483,7 +483,7 @@ if (-not (Test-Path (Join-Path $root 'index.html'))) {
   $remote = $true
   $root = Split-Path -Parent $MyInvocation.MyCommand.Path
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-  [TramIn]::Remote = 'https://avphung.github.io/photobooth/'
+  [TramIn]::Remote = 'https://avphung.github.io/photobooth-lytutrong/'
   [TramIn]::CacheDir = Join-Path $root 'web-cache'
   New-Item -ItemType Directory -Force ([TramIn]::CacheDir) | Out-Null
 }

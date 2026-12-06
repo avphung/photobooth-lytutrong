@@ -23,13 +23,13 @@
    - Sửa file này sau khi đã triển khai: Triển khai → Quản lý triển khai → ✏ → Phiên bản: "Mới" → Triển khai (URL giữ nguyên).
    ========================================================================== */
 
-const FOLDER_NAME = 'Anh Photobooth Readathon';
+const FOLDER_NAME = 'Anh Photobooth Xuan - THCS THSP Ly Tu Trong';
 
 /*
    MỖI KHÁCH CHỈ XEM ĐƯỢC ẢNH CỦA MÌNH (từ bản 1.12.0):
    - Thư mục để RIÊNG TƯ (chỉ bạn xem). Từng ảnh được chia sẻ "ai có link đều xem được".
    - Mỗi lần in, photobooth tạo 1 mã ngẫu nhiên 10 ký tự, gắn vào tên file ảnh, và in mã QR
-     https://avphung.github.io/photobooth/v/#<mã> → trang đó hỏi script này ảnh nào có mã đó → hiện đúng 1 ảnh.
+     https://avphung.github.io/photobooth-lytutrong/v/#<mã> → trang đó hỏi script này ảnh nào có mã đó → hiện đúng 1 ảnh.
    - Gửi ảnh lên cần KHOÁ (UPLOAD_KEY, tạo khi chạy setup): link Apps Script dán vào photobooth có dạng
      https://script.google.com/macros/s/.../exec?k=<khoá>. Link không có khoá chỉ tra được ảnh theo mã, không gửi ảnh được.
 */
