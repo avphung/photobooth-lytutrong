@@ -524,7 +524,7 @@ body.shooting .version-chip { display: none; }
 .done-donate[hidden] { display: none; }
 /* ===== 1.16.0: màn hình mật khẩu (bản online) ===== */
 #lockScreen { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(ellipse at top, #24345e 0%, #121a33 70%); padding: 24px; }
+  background: radial-gradient(ellipse at top, #8a1424 0%, #3f0912 70%); padding: 24px; }
 #lockScreen[hidden] { display: none; }
 #lockScreen .lock-box { width: min(420px, 100%); background: rgba(255,255,255,.06); border: 1px solid rgba(232,180,80,.45);
   border-radius: 22px; padding: 30px 26px; text-align: center; color: #f6eedd; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
