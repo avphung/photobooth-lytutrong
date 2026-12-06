@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn sử dụng – Photobooth Xuân yêu thương</title>
+<style>
+  :root { --navy:#172241; --gold:#c8962f; --gold2:#f3c766; --ink:#1f2433; --mut:#5b6275; --line:#e3e0d6; --soft:#faf6ec; --red:#b8332a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #f4f1e8; line-height: 1.55; }
+  header { background: radial-gradient(ellipse at top, #2a3c6c, var(--navy) 75%); color: #fff; text-align: center; padding: 34px 16px 30px; }
+  header .eyebrow { letter-spacing: 3px; font-size: 13px; color: var(--gold2); }
+  header h1 { margin: 6px 0 4px; font-size: 30px; }
+  header p { margin: 0; opacity: .85; }
+  .btns { margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btns a, .btns button { font: inherit; text-decoration: none; padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.35); color: #fff; background: rgba(255,255,255,.1); cursor: pointer; }
+  .btns a.main { background: var(--gold2); color: #222; border-color: var(--gold2); font-weight: 600; }
+  main { max-width: 860px; margin: 0 auto; padding: 22px 16px 50px; }
+  nav.toc { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 18px; }
+  nav.toc b { display:block; margin-bottom: 6px; }
+  nav.toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 28px; }
+  nav.toc a { color: var(--navy); }
+  section { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+  h2 { margin: 0 0 10px; font-size: 21px; color: var(--navy); display: flex; gap: 10px; align-items: center; }
+  h2 .n { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: #fff; display: grid; place-items: center; font-size: 17px; }
+  h3 { margin: 14px 0 6px; font-size: 17px; }
+  ol, ul { padding-left: 22px; margin: 6px 0; }
+  li { margin: 4px 0; }
+  .btn { display: inline-block; padding: 1px 8px; border-radius: 6px; background: var(--navy); color: #fff; font-size: .92em; white-space: nowrap; }
+  .btn.g { background: var(--gold2); color: #222; }
+  .tip, .warn { border-radius: 10px; padding: 10px 14px; margin: 10px 0 4px; }
+  .tip { background: var(--soft); border-left: 4px solid var(--gold); }
+  .warn { background: #fdeeee; border-left: 4px solid var(--red); }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); }
+  .faq dt { font-weight: 600; margin-top: 10px; }
+  .faq dd { margin: 2px 0 0 0; color: var(--ink); }
+  footer { text-align: center; color: var(--mut); font-size: 14px; padding: 10px 16px 30px; }
+  @media (max-width: 640px) { nav.toc ol { columns: 1; } header h1 { font-size: 24px; } }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #fff; font-size: 11.5pt; }
+    header { background: none; color: var(--ink); padding: 0 0 8px; border-bottom: 2px solid var(--gold); }
+    header .eyebrow { color: var(--gold); }
+    .btns, nav.toc { display: none; }
+    main { padding: 10px 0; }
+    section { border: none; padding: 6px 0; margin: 0 0 6px; page-break-inside: avoid; }
+    .btn { border: 1px solid #333; background: none; color: #000; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">PHOTOBOOTH XUÂN YÊU THƯƠNG · THCS THSP LÝ TỰ TRỌNG</div>
+  <h1>📖 Hướng dẫn sử dụng</h1>
+  <p>Chụp ảnh – chọn khung Xuân – in ra – quét mã QR nhận ảnh</p>
+  <div class="btns">
+    <a class="main" href="./">🎄 Mở Photobooth</a>
+    <button onclick="window.print()">🖨 In hướng dẫn này</button>
+  </div>
+</header>
+
+<main>
+  <nav class="toc">
+    <b>Nội dung</b>
+    <ol>
+      <li><a href="#chuan-bi">Chuẩn bị</a></li>
+      <li><a href="#vao-app">Mở app &amp; nhập mật khẩu</a></li>
+      <li><a href="#chup">Chụp ảnh</a></li>
+      <li><a href="#chon-anh">Chọn 3 ảnh đẹp nhất</a></li>
+      <li><a href="#khung">Chọn khung Xuân</a></li>
+      <li><a href="#in">In ảnh</a></li>
+      <li><a href="#qr">Nhận ảnh qua mã QR</a></li>
+      <li><a href="#tram-in">In tự động (trạm in)</a></li>
+      <li><a href="#loi">Lỗi thường gặp</a></li>
+    </ol>
+  </nav>
+
+  <section id="chuan-bi">
+    <h2><span class="n">1</span>Chuẩn bị</h2>
+    <ul>
+      <li><b>Máy tính / laptop</b> có camera (camera laptop hoặc webcam USB) và Internet.</li>
+      <li>Trình duyệt <b>Google Chrome</b> hoặc <b>Microsoft Edge</b> (bản mới).</li>
+      <li><b>Máy in màu</b> đã cài trên máy tính, giấy <b>A5</b> hoặc <b>A4</b> (giấy ảnh bóng cho ảnh đẹp nhất).</li>
+      <li><b>Mật khẩu đơn vị</b> do người phụ trách gửi (6 ký tự, VD: <code>K7QM2P</code>).</li>
+    </ul>
+    <div class="tip">💡 Đặt máy ở chỗ đủ sáng, người chụp đứng cách camera khoảng 1–1,5 m, phía sau gọn gàng (hang đá, cây thông là đẹp nhất!).</div>
+  </section>
+
+  <section id="vao-app">
+    <h2><span class="n">2</span>Mở app &amp; nhập mật khẩu</h2>
+    <ol>
+      <li>Mở link: <b>https://avphung.github.io/photobooth/</b></li>
+      <li>Màn hình 🔒 hiện ra → gõ <b>mật khẩu đơn vị</b> → bấm <span class="btn g">Vào chụp</span>. (Chữ hoa hay thường đều được.)</li>
+      <li>Trình duyệt hỏi quyền dùng camera → bấm <b>Cho phép (Allow)</b>.</li>
+    </ol>
+    <div class="tip">💡 Mỗi máy <b>chỉ nhập mật khẩu 1 lần</b>, lần sau mở là vào thẳng. Tên lớp nhập ở ô <b>🏫 Lớp</b> cuối trang và được in trên khung ảnh, VD: <b>Lớp 8A1</b>.</div>
+    <div class="tip">💡 Bấm nút <b>⛶</b> góc trên để chạy toàn màn hình cho đẹp. Nút <b>🔊</b> bật/tắt nhạc nền.</div>
+  </section>
+
+  <section id="chup">
+    <h2><span class="n">3</span>Chụp ảnh</h2>
+    <ol>
+      <li>Ở trang chính, bấm thẻ lớn <span class="btn">4 kiểu ảnh</span>.</li>
+      <li>Màn hình đếm ngược (tấm đầu <b>5 giây</b>, các tấm sau <b>3 giây</b>) rồi chụp. Máy tự chụp đủ <b>4 tấm</b> — đổi tư thế giữa các tấm nhé!</li>
+      <li>Giơ <b>bồ cào vàng</b> trước camera → hiện <b>ngôi sao</b> trong ảnh (hiệu ứng vui, không bắt buộc).</li>
+    </ol>
+  </section>
+
+  <section id="chon-anh">
+    <h2><span class="n">4</span>Chọn 3 ảnh đẹp nhất</h2>
+    <ul>
+      <li><b>Chạm vào ảnh</b> theo thứ tự muốn xếp trong khung (số 1 → 4 hiện trên ảnh). Chạm lại để bỏ chọn.</li>
+      <li>Hoặc bấm <span class="btn">Chọn nhanh</span> để máy tự chọn 3 tấm.</li>
+      <li>Chưa ưng? Bấm <span class="btn">↺ Chụp lại</span>.</li>
+      <li>Đủ 3 tấm → bấm <span class="btn g">Chọn khung →</span>.</li>
+    </ul>
+  </section>
+
+  <section id="khung">
+    <h2><span class="n">5</span>Chọn khung Xuân</h2>
+    <ul>
+      <li>Có <b>20 khung</b>: Đêm Thánh, Hang đá, Thánh Gia, Máng cỏ, Ngôi sao Bêlem, Thiên thần, Ba Vua, Mục đồng… Chạm vào hình khung bên phải để chọn — hình bên trái xem trước ngay.</li>
+      <li>Biết số khung (xem bảng khung in sẵn)? Chạm ô <b>Nhập số khung</b> → bàn phím số hiện ra → gõ số → <b>Chọn</b>.</li>
+      <li>Ảnh tối quá? Mở thẻ <b>☀ Sáng &amp; màu</b> để chỉnh.</li>
+      <li><b>Số bản in</b>: bấm <b>+ / −</b> nếu cần in nhiều tờ.</li>
+    </ul>
+  </section>
+
+  <section id="in">
+    <h2><span class="n">6</span>In ảnh</h2>
+    <p>Bấm <span class="btn g">🖨 In ảnh</span>. Ảnh tự lưu lên Google Drive của đơn vị và được in kèm <b>mã QR</b>. Trình duyệt sẽ mở <b>hộp thoại in</b> — chọn như sau:</p>
+    <table>
+      <tr><th>Mục trong hộp thoại in</th><th>Chọn</th></tr>
+      <tr><td>Máy in (Destination / Printer)</td><td>Máy in màu của bạn</td></tr>
+      <tr><td>Khổ giấy (Paper size)</td><td><b>A5</b> nếu nạp giấy A5 · không có thì <b>A4</b></td></tr>
+      <tr><td>Hướng (Layout / Orientation)</td><td><b>Ngang (Landscape)</b></td></tr>
+      <tr><td>Lề (Margins)</td><td><b>Không có (None)</b></td></tr>
+      <tr><td>Tỷ lệ (Scale)</td><td>Giấy A5: <b>100% / Mặc định</b> · Giấy A4: <b>Vừa trang (Fit to page)</b></td></tr>
+      <tr><td>Chất lượng (trong "Cài đặt khác")</td><td>Cao / Ảnh · loại giấy: giấy ảnh bóng nếu có</td></tr>
+    </table>
+    <div class="tip">💡 Mỗi tờ có <b>2 dải ảnh</b> giống nhau → cắt đôi tặng 2 người. In giấy A4 với "Vừa trang" thì 2 dải được phóng to vừa khít tờ, không méo.</div>
+    <div class="tip">💡 Không muốn in? Bấm <span class="btn">⤓ Tải ảnh</span>: ảnh được lưu về máy <b>giống hệt tấm in</b> (có mã QR và giờ chụp), đồng thời lưu lên Google Drive; màn hình hiện lời chúc Xuân kèm tấm ảnh. Hoặc bấm <span class="btn">Kết thúc, không in</span>.</div>
+    <div class="warn">⚠ Ảnh chỉ được gửi lên Google Drive (và mã QR chỉ mở được ảnh) khi bấm <b>In ảnh</b> hoặc <b>Tải ảnh</b>.</div>
+  </section>
+
+  <section id="qr">
+    <h2><span class="n">7</span>Nhận ảnh qua mã QR</h2>
+    <ol>
+      <li>Trên mỗi dải ảnh in ra có <b>mã QR</b> ở góc dưới kèm giờ chụp.</li>
+      <li>Dùng camera điện thoại (hoặc Zalo) <b>quét mã</b> → mở trang xem ảnh.</li>
+      <li>Bấm <span class="btn">⬇ Tải ảnh về</span> để lưu vào điện thoại. Mỗi người chỉ thấy ảnh của mình.</li>
+    </ol>
+    <div class="tip">💡 Vừa in xong mà quét chưa thấy ảnh? Chờ khoảng 30 giây cho ảnh lên Drive rồi tải lại trang.</div>
+  </section>
+
+  <section id="tram-in">
+    <h2><span class="n">8</span>In tự động, không hiện hộp thoại (tuỳ chọn – laptop Windows)</h2>
+    <ol>
+      <li>Trong app bấm <b>⚙ Cài đặt</b> → <b>⬇ Tải trạm in</b> → giải nén file vừa tải.</li>
+      <li>Cắm máy in, đặt làm <b>máy in mặc định</b> của Windows.</li>
+      <li>Bấm đúp <b>"Chay tram in.bat"</b> → giữ cửa sổ đen mở suốt buổi.</li>
+      <li>Mở lại link app trên laptop đó → app tự chuyển sang trạm in. Từ giờ bấm <b>In ảnh</b> là máy in chạy ngay.</li>
+    </ol>
+    <div class="tip">💡 Trạm in tự chọn khổ A5: máy Epson nạp ngang, máy khác nạp dọc (ảnh tự xoay). Muốn đổi: Cài đặt → "Giấy A5 nạp vào máy in".</div>
+  </section>
+
+  <section id="loi">
+    <h2><span class="n">9</span>Lỗi thường gặp</h2>
+    <dl class="faq">
+      <dt>❓ Báo "Sai mật khẩu" hoặc "Đơn vị đã bị khoá"</dt>
+      <dd>Kiểm tra lại mật khẩu (không có dấu cách). Nếu vẫn báo khoá: liên hệ người phụ trách — đơn vị có thể đã bị khoá hoặc chương trình đã kết thúc.</dd>
+      <dt>❓ Không thấy hình camera / "Demo (chưa có camera)"</dt>
+      <dd>Bấm biểu tượng 🔒/📷 trên thanh địa chỉ → cho phép Camera → tải lại trang (F5). Đóng các ứng dụng khác đang dùng camera (Zoom, Meet, Zalo gọi video). Có nhiều camera: bấm <b>Đổi camera</b> dưới khung xem trước.</dd>
+      <dt>❓ Ảnh in bị cắt mép, bị nhỏ hoặc lệch</dt>
+      <dd>Xem lại hộp thoại in: Hướng <b>Ngang</b>, Lề <b>Không có</b>, A5 → 100%, A4 → <b>Vừa trang</b>. Máy in thường không in sát mép giấy nên có viền trắng mỏng là bình thường.</dd>
+      <dt>❓ Ảnh in ra tối</dt>
+      <dd>Dùng thẻ <b>☀ Sáng &amp; màu</b> trước khi in, và bật Cài đặt → "Tối ưu ảnh khi in". Chụp ở chỗ đủ sáng.</dd>
+      <dt>❓ Báo "Không lưu được ảnh xem lại"</dt>
+      <dd>Mất Internet lúc gửi ảnh. Tờ in vẫn in bình thường nhưng mã QR sẽ không mở được ảnh — kiểm tra mạng rồi chụp lại.</dd>
+      <dt>❓ Tên lớp in sai</dt>
+      <dd>Sửa ở ô <b>🏫 Lớp</b> cuối trang chính trước khi chụp.</dd>
+      <dt>❓ Bấm phím mà không gõ được chữ</dt>
+      <dd>Chạm/bấm chuột vào ô cần gõ trước. Trên trang chính, phím <b>1</b> cũng là phím tắt bắt đầu chụp.</dd>
+    </dl>
+  </section>
+</main>
+<footer>Photobooth Xuân yêu thương · Trường THCS THSP Lý Tự Trọng · Gặp lỗi khác, chụp màn hình gửi người phụ trách.</footer>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bảng chọn khung</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Lora:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    /* Bảng chọn khung in khổ A4 — mở trang này rồi bấm Ctrl+P (khổ A4, lề mặc định, bật "Background graphics") */
+    @page { size: A4 portrait; margin: 7mm; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #e9e6df; }
+    body { font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif; color: #1f2a44; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet { width: 196mm; min-height: 283mm; margin: 10mm auto; background: #fff; padding: 4mm 3mm; display: flex; flex-direction: column; }
+    @media print { html, body { background: #fff; } .sheet { margin: 0; width: auto; min-height: 0; padding: 0; } .noprint { display: none; } }
+    header { text-align: center; margin-bottom: 3mm; }
+    header .eyebrow { font-size: 8pt; letter-spacing: .35em; color: #b07d22; font-weight: 700; }
+    header h1 { font-family: 'Lora', Georgia, serif; font-size: 18pt; margin: 1mm 0 0; }
+    header .sub { font-size: 9.5pt; margin-top: 1.5mm; color: #444; }
+    header .sub b { color: #1f2a44; }
+    .prices { display: flex; justify-content: center; gap: 4mm; margin-top: 2mm; }
+    .prices span { background: #1f2a44; color: #fff; border-radius: 99px; padding: 1mm 4mm; font-size: 10pt; font-weight: 700; }
+    .prices span b { color: #f0b54a; }
+    .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2.4mm 1.6mm; flex: 1; align-content: start; }
+    .cell { position: relative; display: flex; flex-direction: column; align-items: center; break-inside: avoid; padding-top: 2.5mm; }
+    .num { position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 1;
+           min-width: 7.6mm; height: 7.6mm; padding: 0 1mm; border-radius: 99px; background: #c4573f; color: #fff; font-weight: 800; font-size: 12pt;
+           display: flex; align-items: center; justify-content: center; border: .6mm solid #fff; box-shadow: 0 .3mm 1mm rgba(0,0,0,.3); }
+    .strip { width: 17mm; aspect-ratio: 1 / 3; background: #d9d4cc; border-radius: 1mm; overflow: hidden; box-shadow: 0 0 0 .2mm #bbb; }
+    .strip img { width: 100%; height: 100%; display: block; }
+    .name { font-size: 6.4pt; font-weight: 600; text-align: center; line-height: 1.15; margin-top: .8mm; min-height: 2.2em; }
+    footer { text-align: center; font-size: 8.5pt; color: #555; margin-top: 2mm; }
+    /* ---- kiểu A4 ngang, 4 khung lớn mỗi trang: catalog.html?ngang ---- */
+    body.big .sheet { display: none; }
+    .pages { display: none; }
+    body.big .pages { display: block; }
+    .page { width: 297mm; height: 210mm; margin: 10mm auto; background: #fff; padding: 7mm 10mm 6mm; display: flex; flex-direction: column; overflow: hidden; }
+    .page + .page { break-before: page; page-break-before: always; }
+    .phead { display: flex; align-items: center; justify-content: space-between; border-bottom: .5mm solid #e6dccb; padding-bottom: 2mm; }
+    .phead h2 { font-family: 'Lora', Georgia, serif; font-size: 16pt; margin: 0; }
+    .phead .eyebrow { font-size: 7.5pt; letter-spacing: .3em; color: #b07d22; font-weight: 700; }
+    .phead .prices { margin: 0; }
+    .phead .pg { font-size: 9pt; color: #777; font-weight: 600; }
+    .row4 { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; padding-top: 4mm; }
+    .big-cell { display: flex; flex-direction: column; align-items: center; min-height: 0; }
+    .big-cell .bnum { min-width: 15mm; height: 15mm; padding: 0 3mm; border-radius: 99px; background: #c4573f; color: #fff;
+      font-weight: 800; font-size: 26pt; display: flex; align-items: center; justify-content: center; margin-bottom: 2mm;
+      box-shadow: 0 .6mm 1.6mm rgba(0,0,0,.25); }
+    .big-cell .bstrip { height: 146mm; aspect-ratio: 1 / 3; background: #d9d4cc; border-radius: 1.5mm; overflow: hidden; box-shadow: 0 0 0 .3mm #bbb, 0 1mm 3mm rgba(0,0,0,.15); }
+    .big-cell .bstrip img { width: 100%; height: 100%; display: block; }
+    .big-cell .bname { font-size: 13pt; font-weight: 700; margin-top: 2mm; text-align: center; }
+    @media print { body.big .page { margin: 0; } }
+    .bar { position: sticky; top: 0; background: #1f2a44; color: #fff; padding: 10px 16px; text-align: center; font-size: 14px; }
+    .bar button { margin-left: 10px; font: inherit; font-weight: 700; padding: 6px 14px; border-radius: 8px; border: none; background: #f0b54a; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="bar noprint">Bảng chọn khung khổ A4 — <button onclick="print()">🖨 In bảng này</button>
+    <button onclick="location.search = document.body.classList.contains('big') ? '' : '?ngang'" id="swap">Đổi kiểu bảng</button></div>
+  <div class="pages" id="pages"></div>
+  <div class="sheet">
+    <header>
+      <div class="eyebrow">PHOTOBOOTH XUÂN YÊU THƯƠNG · THCS THSP LÝ TỰ TRỌNG</div>
+      <h1>Chọn khung ảnh yêu thích</h1>
+      <div class="sub">Nhớ <b>số khung</b> bạn thích, chụp xong nhập số đó để chọn khung ngay.</div>
+    </header>
+    <div class="grid" id="grid"></div>
+    <footer>Xuân yêu thương – Trường THCS THSP Lý Tự Trọng</footer>
+  </div>
+  <script>
+    (async () => {
+      const list = await (await fetch('assets/frames/frames.json', { cache: 'no-cache' })).json();
+      const grid = document.getElementById('grid');
+      // cùng thứ tự với app: chỉ 20 khung Giáng Sinh
+      const frames = list.filter((f) => f.group === 'xuan20' && (!f.slots || f.slots.length === 3));
+
+      if (location.search.includes('ngang')) {
+        // A4 ngang, 4 khung mỗi trang
+        document.body.classList.add('big');
+        const st = document.createElement('style');
+        st.textContent = '@page { size: A4 landscape; margin: 0; }';
+        document.head.append(st);
+        document.getElementById('swap').textContent = 'Xem bảng 1 tờ';
+        const pages = document.getElementById('pages');
+        const total = Math.ceil(frames.length / 4);
+        for (let p = 0; p < total; p++) {
+          const page = document.createElement('section');
+          page.className = 'page';
+          page.innerHTML = `<div class="phead"><div><div class="eyebrow">PHOTOBOOTH XUÂN YÊU THƯƠNG · THCS THSP LÝ TỰ TRỌNG</div><h2>Chọn khung ảnh yêu thích</h2></div><div class="pg">Trang ${p + 1}/${total}</div></div><div class="row4"></div>`;
+          const row = page.querySelector('.row4');
+          frames.slice(p * 4, p * 4 + 4).forEach((f, k) => {
+            const c = document.createElement('div');
+            c.className = 'big-cell';
+            c.innerHTML = `<div class="bnum">${p * 4 + k + 1}</div><div class="bstrip"><img alt=""></div><div class="bname"></div>`;
+            c.querySelector('img').src = 'assets/frames/' + f.file + (f.v ? '?v=' + f.v : '');
+            c.querySelector('.bname').textContent = f.name;
+            row.append(c);
+          });
+          pages.append(page);
+        }
+      }
+
+      frames.forEach((f, i) => {
+        const c = document.createElement('div');
+        c.className = 'cell';
+        c.innerHTML = `<div class="num">${i + 1}</div><div class="strip"><img alt=""></div><div class="name"></div>`;
+        c.querySelector('img').src = 'assets/frames/' + f.file + (f.v ? '?v=' + f.v : '');
+        c.querySelector('.name').textContent = f.name;
+        grid.append(c);
+      });
+      await Promise.all([...document.images].map((im) => im.decode().catch(() => {})));
+      document.title = 'Bảng chọn khung';
+      document.body.dataset.ready = '1';
+    })();
+  </script>
+</body>
+</html>

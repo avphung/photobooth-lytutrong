@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tạo 20 khung Xuân yêu thương</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&family=Dancing+Script:wght@700&family=Lora:ital,wght@0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  body { font: 14px system-ui, sans-serif; background: #2b2b2b; color: #eee; margin: 12px; }
+  #out { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  #out figure { margin: 0; text-align: center; font-size: 12px; }
+  #out img { height: 420px; display: block; background: #555; }
+</style>
+</head>
+<body>
+<!-- Công cụ tạo khung (chạy qua máy chủ nội bộ có POST /save). Không dùng trên web. -->
+<button id="go">Vẽ 20 khung</button>
+<label><input type="checkbox" id="save"> Lưu vào assets/frames/xuan20</label>
+<span id="st"></span>
+<div id="out"></div>
+<script src="gen-xuan.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kết nối điện thoại</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Lora:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #1f2a44; color: #f4ead8; font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif; }
+    main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 40px; }
+    h1 { font-family: 'Lora', Georgia, serif; font-size: 34px; margin: 0 0 4px; }
+    .sub { color: #a9b3ca; margin: 0 0 22px; }
+    .grid { display: grid; grid-template-columns: 340px 1fr; gap: 26px; }
+    .card { background: #2c3a5c; border: 1px solid #3a4a70; border-radius: 16px; padding: 20px; }
+    #qr { background: #fff; padding: 14px; border-radius: 12px; display: inline-block; }
+    .url { font-size: 22px; font-weight: 800; color: #f0b54a; margin-top: 12px; word-break: break-all; }
+    .ok { color: #9fe0b5; font-weight: 700; } .bad { color: #ff8a8a; font-weight: 700; }
+    ol { margin: 8px 0 0; padding-left: 22px; line-height: 1.6; }
+    li { margin-bottom: 10px; }
+    code { background: #18213a; color: #f0b54a; padding: 2px 7px; border-radius: 6px; font-size: 14px; user-select: all; }
+    button { font: inherit; font-weight: 700; border: none; border-radius: 10px; padding: 12px 18px; background: #d9a24c; color: #1b2238; cursor: pointer; }
+    .muted { color: #a9b3ca; font-size: 14px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>📱 → 🖨 Kết nối điện thoại với máy in</h1>
+  <p class="sub">Điện thoại chụp ảnh, bấm <b>In ảnh</b> → laptop này in ngay, không cần bấm gì thêm.</p>
+  <div class="grid">
+    <div class="card" style="text-align:center">
+      <div id="qr"></div>
+      <div class="url" id="url">…</div>
+      <p class="muted" id="others"></p>
+      <p>Máy in: <span id="printer">…</span></p>
+      <button id="test">🖨 In thử 1 tờ</button>
+      <p class="muted" id="testMsg"></p>
+    </div>
+    <div class="card">
+      <b>Cài đặt 1 lần trên điện thoại Samsung (Chrome):</b>
+      <ol>
+        <li>Điện thoại và laptop <b>bắt cùng một mạng Wi-Fi</b>.</li>
+        <li>Mở <b>Chrome</b> trên điện thoại, gõ vào thanh địa chỉ: <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code></li>
+        <li>Ở mục <i>Insecure origins treated as secure</i>, gõ vào ô: <code id="flagUrl">…</code> → chọn <b>Enabled</b> → bấm <b>Relaunch</b>.
+          <br><span class="muted">(Bước này cho phép trang trong mạng nội bộ dùng camera. Chỉ làm 1 lần.)</span></li>
+        <li>Quét mã QR bên trái bằng camera điện thoại (hoặc gõ địa chỉ màu vàng vào Chrome) → <b>Cho phép</b> dùng camera.</li>
+        <li>Xoay ngang điện thoại — app tự vào toàn màn hình. Trang chính hiện dòng xanh <b>“🖨 In tự động qua máy tính”</b> là đã kết nối.</li>
+      </ol>
+      <p class="muted">Mẹo: Chrome → ⋮ → <b>Thêm vào màn hình chính</b> để lần sau mở nhanh. Giữ cửa sổ “Trạm in” trên laptop mở suốt sự kiện; ảnh đã in được lưu trong thư mục <code>prints</code>.</p>
+      <p class="muted">Không thấy kết nối? Kiểm tra cùng Wi-Fi, và khi Windows hỏi tường lửa cho “Windows PowerShell” hãy chọn <b>Allow / Cho phép</b>.</p>
+    </div>
+  </div>
+</main>
+<script>
+(async () => {
+  let st = null;
+  try { st = await (await fetch('api/status', { cache: 'no-store' })).json(); } catch (e) { /* */ }
+  if (!st || !st.ok) {
+    document.getElementById('url').innerHTML = '<span class="bad">Chưa chạy trạm in — mở tools\\tram-in.bat</span>';
+    return;
+  }
+  const urls = st.ips.map((ip) => `http://${ip}:${st.port}`);
+  const main = urls[0] || location.origin;
+  document.getElementById('url').textContent = main;
+  document.getElementById('flagUrl').textContent = main;
+  document.getElementById('printer').innerHTML = `<span class="ok">${st.printer.replace(/</g, '&lt;')}</span>`;
+  if (urls.length > 1) document.getElementById('others').textContent = 'Địa chỉ khác (nếu dùng mạng khác): ' + urls.slice(1).join(' · ');
+  if (window.QRCode) new QRCode(document.getElementById('qr'), { text: main, width: 260, height: 260, correctLevel: QRCode.CorrectLevel.M });
+  else document.getElementById('qr').textContent = '(cần Internet để hiện mã QR — gõ địa chỉ bên dưới)';
+
+  document.getElementById('test').onclick = async () => {
+    const msg = document.getElementById('testMsg');
+    msg.textContent = 'Đang gửi…';
+    // trang thử A5 (2098×2976 px = 360 dpi)
+    const c = document.createElement('canvas'); c.width = 2098; c.height = 2976;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, c.height); g.addColorStop(0, '#1f2a44'); g.addColorStop(1, '#3a4a70');
+    x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
+    x.strokeStyle = '#d9a24c'; x.lineWidth = 24; x.strokeRect(60, 60, c.width - 120, c.height - 120);
+    x.fillStyle = '#f4ead8'; x.textAlign = 'center'; x.font = '700 150px Lora, serif';
+    x.fillText('IN THỬ', c.width / 2, 1300);
+    x.font = '600 70px "Be Vietnam Pro", sans-serif';
+    x.fillText('Trạm in Photobooth hoạt động tốt ✓', c.width / 2, 1480);
+    x.fillText(new Date().toLocaleString('vi-VN'), c.width / 2, 1600);
+    const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.92));
+    try {
+      const j = await (await fetch('api/print?copies=1', { method: 'POST', body: blob })).json();
+      msg.innerHTML = j.ok ? `<span class="ok">✓ Đã gửi tới ${j.printer}</span>` : `<span class="bad">Lỗi: ${j.error}</span>`;
+    } catch (e) { msg.innerHTML = '<span class="bad">Không gửi được: ' + e.message + '</span>'; }
+  };
+})();
+</script>
+</body>
+</html>

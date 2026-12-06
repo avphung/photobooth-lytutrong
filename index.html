@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photobooth Xuân yêu thương – Trường THCS THSP Lý Tự Trọng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=1.0.0">
+  <style id="pageStyle">@page { size: A5; margin: 0; }</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ TRANG CHÍNH ============ -->
+  <section id="screen-home" class="screen active">
+    <div class="home-inner">
+      <div class="eyebrow"><span class="dot-line"></span>PHOTOBOOTH XUÂN YÊU THƯƠNG<span class="dot-line r"></span></div>
+      <h1 class="home-title">Xuân yêu thương</h1>
+      <p class="home-sub">Trường THCS THSP Lý Tự Trọng</p>
+
+      <div class="home-live">
+        <video id="homeLive" autoplay playsinline muted></video>
+        <img class="dcc-live" alt="">
+      </div>
+      <button class="cam-chip" id="btnCamSwitch" title="Đổi camera (phím C)">📷 <span id="camName">Đang tìm camera…</span> <b>· Đổi camera</b></button>
+      <p id="printChip" class="print-chip" hidden></p>
+
+      <div class="choices">
+        <button class="choice" data-shots="4">
+          <span class="choice-num">4</span>
+          <span class="choice-label">kiểu ảnh</span>
+          <span class="choice-desc">In <b>3</b> tấm đẹp nhất</span>
+        </button>
+      </div>
+      <label class="xd-chip" title="Tên lớp được in trên khung ảnh">🏫 <span>Lớp</span>
+        <input id="homeXuDoan" type="text" maxlength="60" placeholder="Chạm để nhập tên lớp" autocomplete="off" enterkeyhint="done">
+      </label>
+      <p class="home-event" id="homeEvent"></p>
+      <button class="version-chip" id="btnVersion">Phiên bản <b id="appVersion">…</b> · Có gì mới?</button>
+      <a class="help-chip" href="huong-dan.html" target="_blank" rel="noopener">📖 Hướng dẫn</a>
+    </div>
+  </section>
+
+  <!-- ============ CHỤP ============ -->
+  <section id="screen-shoot" class="screen">
+    <div class="shoot-top">
+      <span id="shotCounter" class="pill">Ảnh 1 / 4</span>
+      <span class="hint">Nhìn vào máy ảnh và tạo dáng nhé!</span>
+      <button class="ghost small" data-action="home">Huỷ</button>
+    </div>
+    <div class="live-wrap">
+      <video id="live" autoplay playsinline muted></video>
+      <img class="dcc-live" alt="">
+      <div id="countdown"></div>
+      <div id="processing" class="processing">Đang nhận ảnh từ máy ảnh…</div>
+      <div id="flash"></div>
+    </div>
+    <div id="shotStrip" class="shot-strip"></div>
+  </section>
+
+  <!-- ============ CHỌN ẢNH ============ -->
+  <section id="screen-select" class="screen">
+    <div class="bar">
+      <div>
+        <h2 id="selectTitle">Chọn 3 ảnh đẹp nhất</h2>
+        <p class="muted">Chạm vào ảnh theo thứ tự muốn xếp trong khung. Chạm lại để bỏ chọn.</p>
+      </div>
+      <span id="selectCount" class="pill big">0 / 3</span>
+    </div>
+    <div id="selectGrid" class="select-grid"></div>
+    <div class="bar bottom">
+      <button class="ghost" data-action="retake">↺ Chụp lại</button>
+      <button class="ghost" id="btnAutoPick">Chọn nhanh</button>
+      <button class="primary" id="btnSelectNext" disabled>Chọn khung →</button>
+    </div>
+  </section>
+
+  <!-- ============ CHỌN KHUNG & IN ============ -->
+  <section id="screen-frame" class="screen">
+    <div class="frame-layout">
+      <div class="preview" id="preview"></div>
+      <aside class="side">
+        <div class="tabs">
+          <button class="tab on" data-tab="frames">🖼 Chọn khung</button>
+          <button class="tab" data-tab="adjust">☀ Sáng &amp; màu</button>
+        </div>
+        <div class="frames-pane tabpane" data-pane="frames">
+          <label class="numpick">Nhập số khung
+            <input id="frameNum" type="number" inputmode="none" min="1" placeholder="Chạm để nhập" autocomplete="off">
+          </label>
+          <div id="frameGroups" class="chips"></div>
+          <div id="frameList" class="frame-list"></div>
+        </div>
+        <div id="adjustPane" class="adjust tabpane" data-pane="adjust" hidden>
+          <p class="help">Chạm để chọn kiểu ảnh — xem ngay bên trái.</p>
+          <div class="presets">
+            <button class="ghost small" data-preset="natural">Tự nhiên</button>
+            <button class="ghost small" data-preset="bright">Sáng hơn</button>
+            <button class="ghost small" data-preset="vivid">Rực rỡ</button>
+            <button class="ghost small" data-preset="warm">Ấm áp</button>
+            <button class="ghost small" data-preset="cool">Mát</button>
+            <button class="ghost small" data-preset="bw">Trắng đen</button>
+          </div>
+          <p class="help">Áp dụng cho tất cả ảnh đã chọn và được nhớ cho các lượt sau.</p>
+        </div>
+        <div class="copies">
+          <span>Số bản in</span>
+          <button class="ghost small" id="copiesMinus">−</button>
+          <b id="copiesVal">1</b>
+          <button class="ghost small" id="copiesPlus">+</button>
+        </div>
+        <button class="primary big" id="btnPrint">🖨 In ảnh</button>
+        <div class="row2">
+          <button class="ghost" id="btnDownload">⤓ Tải ảnh</button>
+          <button class="ghost" id="btnBackSelect">← Chọn lại ảnh</button>
+        </div>
+        <button class="ghost" data-action="home">Kết thúc, không in</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ HOÀN TẤT ============ -->
+  <section id="screen-done" class="screen">
+    <div class="done-inner">
+      <div class="done-sun"></div>
+      <h1>Cảm ơn bạn!</h1>
+      <p class="done-thanks">Cảm ơn bạn đã ghé Photobooth Xuân yêu thương của Trường THCS THSP Lý Tự Trọng.<br>Mong tấm ảnh hôm nay là một kỷ niệm đẹp của mùa Xuân.</p>
+      <p id="doneWish" class="done-wish"></p>
+      <img id="donePhoto" class="done-photo" alt="Ảnh vừa chụp" hidden>
+      <p id="doneMsg" class="done-status">Ảnh của bạn đang được in…</p>
+      <button class="primary" data-action="home" id="btnDoneHome">Về màn hình chính</button>
+    </div>
+  </section>
+
+  <!-- ============ CÀI ĐẶT ============ -->
+  <section id="screen-settings" class="screen">
+    <div class="settings">
+      <div class="bar">
+        <h2>Cài đặt photobooth</h2>
+        <button class="primary" data-action="home">Lưu &amp; đóng</button>
+      </div>
+
+      <div class="set-grid">
+        <fieldset>
+          <legend>📷 Máy ảnh</legend>
+          <label>Nguồn camera (live view / chụp)
+            <select id="camSelect" data-k="camId"></select>
+          </label>
+          <div class="inline">
+            <button class="ghost small" id="btnRefreshCams">Quét lại thiết bị</button>
+            <span id="camInfo" class="muted"></span>
+          </div>
+          <label>Độ phân giải
+            <select data-k="res">
+              <option value="3840x2160">Cao nhất camera hỗ trợ (khuyên dùng)</option>
+              <option value="1920x1080">1920 × 1080</option>
+              <option value="1280x720">1280 × 720</option>
+            </select>
+          </label>
+          <div class="cam-preview"><video id="setPreview" autoplay playsinline muted></video><img class="dcc-live" alt=""></div>
+          <div id="camCtl" class="cam-ctl"></div>
+          <label class="check"><input type="checkbox" data-k="mirrorLive"> Lật gương live view (như soi gương)</label>
+          <label class="check"><input type="checkbox" data-k="mirrorPhoto"> Lật gương ảnh chụp</label>
+          <label class="check"><input type="checkbox" data-k="arBook"> ✨ Hiệu ứng đồ chơi: bồ cào vàng → ngôi sao, xẻng cam → trái tim (có trong ảnh in)</label>
+
+          <label>Cách chụp ảnh
+            <select data-k="captureMode">
+              <option value="webcam">Chụp từ luồng video (EOS Webcam Utility / capture HDMI)</option>
+              <option value="dcc">Chụp ảnh gốc độ phân giải cao qua digiCamControl</option>
+            </select>
+          </label>
+          <div class="dcc-only">
+            <label>Địa chỉ web server digiCamControl
+              <input type="text" data-k="dccUrl" placeholder="http://localhost:5513">
+            </label>
+            <label>Nguồn live view
+              <select data-k="liveSource">
+                <option value="camera">Camera đã chọn ở trên (capture HDMI…)</option>
+                <option value="dcc">Live view của digiCamControl</option>
+              </select>
+            </label>
+            <div class="inline">
+              <button class="ghost small" id="btnDccDir">Chọn thư mục ảnh của digiCamControl</button>
+              <span id="dccDirLabel" class="muted">chưa chọn</span>
+            </div>
+            <button class="ghost small" id="btnTestShot">Chụp thử 1 tấm</button>
+          </div>
+          <p class="help">
+            <b>Webcam Logitech / camera laptop:</b> chỉ cần cắm USB (hoặc dùng camera có sẵn) — app tự nhận và ưu tiên
+            Canon → Logitech → webcam USB → camera laptop. Bấm “Đổi camera” ở trang chính hoặc phím <b>C</b> để chuyển.
+            Nếu báo camera bận: tắt Zoom/Teams/Logi Tune/app Camera.<br>
+            <b>Kết nối Canon:</b> cài <i>Canon EOS Webcam Utility</i>, cắm cáp USB, bật máy ảnh ở chế độ quay phim/chụp → chọn “EOS Webcam Utility” ở trên.
+            Hoặc dùng card capture HDMI (bật “clean HDMI” trên máy). Muốn ảnh gốc nét nhất: dùng digiCamControl (xem README).
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>⏱ Chụp</legend>
+          <div class="inline3">
+            <label>Đếm ngược ảnh đầu (giây)<input type="number" min="1" max="20" data-k="countdownFirst"></label>
+            <label>Đếm ngược các ảnh sau<input type="number" min="1" max="20" data-k="countdown"></label>
+            <label>Nghỉ giữa 2 ảnh (giây)<input type="number" min="0" max="20" step="0.5" data-k="interval"></label>
+          </div>
+          <label class="check"><input type="checkbox" data-k="sound"> Âm thanh đếm ngược &amp; màn trập</label>
+          <label class="check"><input type="checkbox" data-k="music"> Nhạc nền vui tươi (nút 🔊 góc trên để bật/tắt nhanh)</label>
+          <label>Âm lượng nhạc nền<input type="range" min="0" max="100" step="5" data-k="musicVol"></label>
+          <label class="check"><input type="checkbox" data-k="sfx"> Âm thanh khi bấm nút</label>
+
+          <legend class="sub">🖼 Khung &amp; lớp</legend>
+          <label>Tên lớp (in trên dải băng của khung Xuân)<input type="text" data-k="xuDoan" maxlength="60" placeholder="VD: Lớp 8A1"></label>
+          <p class="help">Để trống: dải băng in chữ "Xuân <năm>".</p>
+          <label>Tên sự kiện<input type="text" data-k="eventName" placeholder="VD: Hội Xuân 2027"></label>
+          <label>Ngày<input type="text" data-k="eventDate" placeholder="VD: 24.12.2026"></label>
+          <label>Khung mặc định
+            <select data-k="frameId" id="frameDefault"></select>
+          </label>
+          <div id="setFrames" class="set-frames"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>🖨 Máy in &amp; lưu ảnh</legend>
+          <div class="station-box" id="stationBox">
+            <p id="stationStatus"><b>Trạm in:</b> đang kiểm tra…</p>
+            <div id="stationSetup" hidden>
+              <p class="help">Cài <b>trạm in</b> 1 lần trên laptop cắm máy in (Windows) để bấm In là in ngay, không hiện hộp thoại.
+                Trạm in tự nhận máy in đang cắm (máy in mặc định của Windows) và tự chọn khổ A5.</p>
+              <ol class="help steps">
+                <li>Bấm <b>Tải trạm in</b> → mở file zip vừa tải → <b>Extract All / Giải nén tất cả</b>.</li>
+                <li>Trong thư mục vừa giải nén, bấm đúp <b>Chay tram in.bat</b> (Windows hỏi thì chọn <i>More info → Run anyway</i>,
+                  tường lửa hỏi thì chọn <i>Allow</i>). Giữ cửa sổ đen mở trong lúc chụp.</li>
+                <li>Trang photobooth tự mở. Nếu trình duyệt hỏi <i>"kết nối tới thiết bị trong mạng"</i> → <b>Allow / Cho phép</b>.</li>
+                <li>Giấy: máy Epson nạp A5 <b>ngang</b>; máy in khác nạp A5 <b>dọc</b> như bình thường, ảnh tự xoay cho vừa.</li>
+              </ol>
+              <a class="btn ghost small" id="btnGetStation" href="https://avphung.github.io/photobooth/download/TramInPhotobooth.zip" download>⬇ Tải trạm in (Windows, 12 KB)</a>
+            </div>
+          </div>
+          <p class="help"><b>Khổ giấy: A5 (148 × 210 mm)</b>, ảnh tràn hết tờ. 4 ảnh xếp 2×2, 8 ảnh xếp 2×4.</p>
+          <label>Chất lượng ảnh in
+            <select data-k="printDpi">
+              <option value="720">720 dpi — đẹp nhất, khớp máy Epson (4195 × 5953 px)</option>
+              <option value="360">360 dpi — nhẹ hơn (2098 × 2976 px)</option>
+            </select>
+          </label>
+          <label>Tốc độ máy in (giấy ảnh bóng giữ nguyên)
+            <select data-k="printQuality">
+              <option value="std">Nhanh — chất lượng Tiêu chuẩn của Epson (khuyên dùng khi đông khách)</option>
+              <option value="high">Chậm — chất lượng Cao nhất của Epson</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" data-k="qrOnPrint"> In <b>mã QR</b> lên ảnh để khách quét xem lại ảnh</label>
+          <label>Link Apps Script (Google Drive) — ảnh in ra tự lưu lên Google Drive
+            <input type="url" data-k="gdUrl" placeholder="https://script.google.com/macros/s/.../exec" spellcheck="false">
+          </label>
+          <p class="help">Cài 1 lần theo hướng dẫn trong file <b>tools\google-drive-apps-script.gs</b>. Ảnh lưu vào thư mục Drive
+            <b>"Anh Photobooth Readathon"</b> (tên thư mục giữ nguyên), tên file là giờ chụp (giống giờ in cạnh mã QR). Mã QR tự mở thư mục đó.</p>
+          <div class="inline3">
+            <button class="ghost small" id="btnGdTest">📤 Gửi thử 1 ảnh lên Drive</button>
+            <button class="ghost small" id="btnGdShare">🔗 Tạo link gửi người khác (họ chụp, ảnh tự lên Drive này)</button>
+          </div>
+          <input type="text" id="gdShareLink" readonly hidden spellcheck="false" style="width:100%;margin-top:6px">
+          <p class="help" id="gdStatus">Chưa nhập link Apps Script.</p>
+          <label>Link mã QR riêng (không bắt buộc — để trống = thư mục Google Drive ở trên)
+            <input type="url" data-k="shareUrl" placeholder="để trống" spellcheck="false">
+          </label>
+          <label class="check"><input type="checkbox" data-k="printEnhance"> Tối ưu ảnh khi in: làm nét, tăng sáng &amp; màu nhẹ (bù mực in bị tối)</label>
+          <label>Giấy A5 nạp vào máy in
+            <select data-k="paperFeed">
+              <option value="landscape">Nạp NGANG (cạnh dài vào trước) — in nhanh hơn, ảnh tự xoay cho khớp</option>
+              <option value="portrait">Nạp DỌC (cạnh ngắn vào trước)</option>
+            </select>
+          </label>
+          <label>Hình xem trước trên màn hình
+            <select data-k="previewOrient">
+              <option value="portrait">Dải dọc, nhân đôi 2 dải — dễ nhìn</option>
+              <option value="landscape">Nằm ngang — giống hệt tờ in ra</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" data-k="singleStrip"> Lượt 4 ảnh với khung dải dọc: chỉ in <b>1 dải</b> (nửa tờ, tiết kiệm mực) thay vì 2 dải giống nhau</label>
+          <label>Số bản in mặc định<input type="number" min="1" max="10" data-k="copies"></label>
+          <button class="ghost small" id="btnTestPrint">In thử khung mặc định</button>
+          <button class="ghost small" id="btnOpenPrints">📁 Mở thư mục ảnh đã in (mỗi lần in lưu 1 file)</button>
+          <button class="ghost small" onclick="window.open('catalog.html', '_blank')">🗂 Mở bảng chọn khung (in A4, có số thứ tự)</button>
+          <p class="help">
+            Có trạm in: in thẳng ra <b>máy in mặc định của Windows</b> (tự nhận khi cắm máy in, máy Epson tự chọn giấy ảnh bóng).
+            Không có trạm in: bấm In sẽ hiện hộp thoại in của trình duyệt — chọn máy in, khổ <b>A5</b>, lề <b>Không</b>.
+            Nhớ chọn đúng <b>Paper Type</b> theo giấy đang dùng trong <i>Printing Preferences</i> của máy in.
+          </p>
+
+          <div class="inline">
+            <button class="ghost small" id="btnOutDir">Chọn thư mục lưu ảnh</button>
+            <span id="outDirLabel" class="muted">chưa chọn</span>
+          </div>
+          <label class="check"><input type="checkbox" data-k="autoSave"> Tự lưu ảnh đã ghép khung khi in</label>
+          <label class="check"><input type="checkbox" data-k="saveRaw"> Lưu cả các ảnh gốc của lượt chụp</label>
+
+          <legend class="sub">🖥 Màn hình</legend>
+          <button class="ghost small" id="btnFullscreen2">Bật / tắt toàn màn hình (F11)</button>
+          <label>Tự về màn hình chính sau khi in (giây)<input type="number" min="5" max="120" data-k="idleSeconds"></label>
+          <p class="help">Phím tắt: <b>1</b> / <b>2</b> bắt đầu 6 / 12 ảnh, <b>C</b> đổi camera, <b>Esc</b> huỷ về trang chính, <b>Ctrl+,</b> mở cài đặt.</p>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+</div>
+
+<button id="btnSettings" class="corner" title="Cài đặt (Ctrl+,)">⚙</button>
+<button id="btnFullscreen" class="corner c2" title="Toàn màn hình">⛶</button>
+<button id="btnMusic" class="corner c3" title="Tắt nhạc nền">🔊</button>
+<canvas id="arLayer" aria-hidden="true"></canvas>
+<div id="numpad" class="modal" hidden>
+  <div class="numpad-box">
+    <div class="numpad-head">
+      <div>
+        <p class="numpad-title">Nhập số khung</p>
+        <div id="numpadShow" class="numpad-show">–</div>
+        <p id="numpadInfo" class="numpad-info">Xem số trên bảng khung</p>
+      </div>
+      <img id="numpadThumb" class="numpad-thumb" alt="" hidden>
+    </div>
+    <div class="numpad-keys">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button data-k="del" class="k-del">⌫</button><button data-k="0">0</button><button data-k="ok" class="k-ok">Chọn</button>
+    </div>
+    <button class="ghost numpad-close" data-k="close">Đóng</button>
+  </div>
+</div>
+
+<div id="changelog" class="modal" hidden>
+  <div class="modal-box">
+    <div class="bar"><h2>Lịch sử cập nhật</h2><button class="ghost small" id="btnCloseLog">Đóng</button></div>
+    <div id="changelogList"></div>
+  </div>
+</div>
+<div id="shootGuide" hidden><span>Vùng được in</span></div>
+<div id="toast"></div>
+<svg id="fxDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+<div id="printArea"></div>
+
+<!-- tạo mã QR in trên ảnh (thiếu Internet thì ảnh in không có QR) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/version.js?v=1.0.0"></script>
+<script src="js/frames-classic.js?v=1.0.0"></script>
+<script src="js/frames.js?v=1.0.0"></script>
+<script src="js/booklens.js?v=1.0.0"></script>
+<script src="js/sound.js?v=1.0.0"></script>
+<script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

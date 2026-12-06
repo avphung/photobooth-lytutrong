@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quản trị Photobooth Xuân yêu thương</title>
+<style>
+  :root { --bg:#121a33; --card:#1d2748; --line:rgba(255,255,255,.12); --gold:#f3c766; --txt:#f6eedd; --mut:#aab3cc; --red:#ff8f80; --green:#8fe3a4; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; background: radial-gradient(ellipse at top,#24345e,var(--bg) 70%) fixed; color:var(--txt); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { margin: 0 0 4px; color: var(--gold); font-size: 26px; }
+  .sub { color: var(--mut); margin: 0 0 22px; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 12px; font-size: 18px; }
+  input[type=text], input[type=password] { font: inherit; padding: 11px 13px; border-radius: 10px; border:1px solid var(--line); background: rgba(0,0,0,.25); color:#fff; }
+  button { font: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.08); color: var(--txt); cursor: pointer; }
+  button:hover { background: rgba(255,255,255,.16); }
+  button.primary { background: var(--gold); color:#222; border-color: var(--gold); font-weight: 600; }
+  button.danger { color: var(--red); }
+  button:disabled { opacity:.5; cursor: default; }
+  .row { display:flex; gap:10px; flex-wrap: wrap; align-items:center; }
+  .row input { flex: 1 1 200px; }
+  .msg { min-height: 1.3em; margin: 10px 0 0; }
+  .err { color: var(--red); } .ok { color: var(--green); }
+  table { width:100%; border-collapse: collapse; }
+  th, td { text-align:left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { color: var(--mut); font-weight: 500; font-size: 14px; }
+  .pw { font: 600 20px/1 ui-monospace, Consolas, monospace; letter-spacing: 2px; color: var(--gold); }
+  .tag { display:inline-block; padding: 3px 9px; border-radius: 99px; font-size: 13px; }
+  .tag.on { background: rgba(143,227,164,.15); color: var(--green); } .tag.off { background: rgba(255,143,128,.15); color: var(--red); }
+  .acts { display:flex; gap:6px; flex-wrap: wrap; }
+  .acts button { padding: 7px 10px; font-size: 14px; }
+  .banner { padding: 14px 16px; border-radius: 12px; margin-bottom: 18px; display:flex; gap: 12px; align-items:center; justify-content: space-between; flex-wrap: wrap; }
+  .banner.open { background: rgba(143,227,164,.1); border:1px solid rgba(143,227,164,.35); }
+  .banner.closed { background: rgba(255,143,128,.12); border:1px solid rgba(255,143,128,.45); }
+  .hint { color: var(--mut); font-size: 14px; line-height: 1.5; }
+  a { color: var(--gold); }
+  [hidden] { display: none !important; }
+  @media (max-width: 700px) { th:nth-child(4), td:nth-child(4) { display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🌸 Quản trị Photobooth Xuân yêu thương</h1>
+  <p class="sub">Tạo đơn vị sử dụng (lớp / nhóm), cấp mật khẩu, khoá lại khi hết chương trình.</p>
+
+  <!-- đăng nhập -->
+  <section class="card" id="loginCard">
+    <h2>🔑 Đăng nhập quản trị</h2>
+    <form class="row" id="loginForm" autocomplete="off">
+      <input type="password" id="adminKey" placeholder="Khoá quản trị (UPLOAD_KEY)">
+      <button class="primary" type="submit">Đăng nhập</button>
+    </form>
+    <label class="hint"><input type="checkbox" id="remember" checked> Nhớ trên máy này</label>
+    <p class="msg err" id="loginMsg"></p>
+  </section>
+
+  <div id="main" hidden>
+    <div class="banner" id="banner"></div>
+
+    <section class="card">
+      <h2>➕ Thêm đơn vị</h2>
+      <form class="row" id="addForm" autocomplete="off">
+        <input type="text" id="unitName" maxlength="80" placeholder="Tên đơn vị, VD: Lớp 8A1">
+        <input type="text" id="unitPw" maxlength="20" placeholder="Mật khẩu (để trống = tự tạo)" style="flex:0 1 220px">
+        <button class="primary" type="submit">Thêm</button>
+      </form>
+      <p class="msg" id="addMsg"></p>
+    </section>
+
+    <section class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">📋 Đơn vị (<span id="count">0</span>)</h2>
+        <div class="row"><a id="driveLink" target="_blank" rel="noopener">📁 Thư mục ảnh</a><button id="btnReload">↻ Tải lại</button><button id="btnLogout">Đăng xuất</button></div>
+      </div>
+      <table>
+        <thead><tr><th>Đơn vị</th><th>Mật khẩu</th><th>Trạng thái</th><th>Số ảnh</th><th></th></tr></thead>
+        <tbody id="list"><tr><td colspan="5" class="hint">Đang tải…</td></tr></tbody>
+      </table>
+      <p class="msg" id="listMsg"></p>
+      <p class="hint">Gửi cho đơn vị: link <b>https://avphung.github.io/photobooth/</b> + mật khẩu (bấm "📋 Chép lời nhắn"). Mỗi máy chỉ nhập mật khẩu 1 lần, máy tự nhớ.
+        Tên đơn vị tự in trên khung, ảnh tự vào thư mục mang tên đơn vị trên Drive.
+        Khoá đơn vị / kết thúc chương trình: các máy đã nhớ mật khẩu sẽ bị khoá ở lần mở app tiếp theo và không gửi ảnh được nữa. Ảnh đã chụp trên Drive vẫn giữ nguyên.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+(() => {
+  const EXEC = '';
+  const APP = 'https://avphung.github.io/photobooth/';
+  const $ = (s) => document.querySelector(s);
+  let KEY = localStorage.getItem('lttx.adminKey') || sessionStorage.getItem('lttx.adminKey') || '';
+  let DATA = { units: [], closed: false };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  async function call(body) {
+    const r = await fetch(EXEC + '?k=' + encodeURIComponent(KEY), { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'text/plain;charset=utf-8' } });
+    const j = await r.json().catch(() => null);
+    if (!j) throw new Error('Máy chủ không trả lời — kiểm tra Internet');
+    if (!j.ok) throw new Error(j.error || 'Lỗi');
+    return j;
+  }
+
+  async function load() {
+    $('#listMsg').textContent = '';
+    try {
+      const j = await call({ action: 'units' });
+      DATA = j;
+      $('#loginCard').hidden = true; $('#main').hidden = false;
+      $('#driveLink').href = j.folderUrl;
+      render();
+    } catch (e) {
+      if (/khoa|mat khau|quan tri/i.test(e.message)) { logout(); $('#loginMsg').textContent = '✗ Khoá quản trị không đúng.'; }
+      else $('#listMsg').textContent = '✗ ' + e.message;
+    }
+  }
+
+  function render() {
+    const b = $('#banner');
+    b.className = 'banner ' + (DATA.closed ? 'closed' : 'open');
+    b.innerHTML = DATA.closed
+      ? '<div><b>⛔ Chương trình đã kết thúc</b> — mọi mật khẩu đơn vị đang bị khoá.</div><button class="primary" data-act="open">Mở lại chương trình</button>'
+      : '<div><b>✅ Chương trình đang mở</b> — các đơn vị đang hoạt động dùng được mật khẩu của mình.</div><button class="danger" data-act="close">⛔ Kết thúc chương trình (khoá tất cả)</button>';
+    $('#count').textContent = DATA.units.length;
+    $('#list').innerHTML = DATA.units.length ? DATA.units.map((u) => `
+      <tr data-id="${esc(u.id)}">
+        <td><b>${esc(u.name)}</b></td>
+        <td><span class="pw">${esc(u.pw)}</span></td>
+        <td><span class="tag ${u.active !== false ? 'on' : 'off'}">${u.active !== false ? 'Đang mở' : 'Đã khoá'}</span></td>
+        <td>${u.photos || 0}</td>
+        <td><div class="acts">
+          <button data-act="copy">📋 Chép lời nhắn</button>
+          <button data-act="toggle">${u.active !== false ? '🔒 Khoá' : '🔓 Mở'}</button>
+          <button data-act="pw">🔁 Đổi MK</button>
+          <button data-act="del" class="danger">🗑 Xoá</button>
+        </div></td>
+      </tr>`).join('') : '<tr><td colspan="5" class="hint">Chưa có đơn vị nào — thêm ở trên.</td></tr>';
+  }
+
+  async function act(btn, fn) {
+    btn.disabled = true;
+    try { await fn(); } catch (e) { $('#listMsg').className = 'msg err'; $('#listMsg').textContent = '✗ ' + e.message; }
+    finally { btn.disabled = false; }
+  }
+
+  function logout() {
+    KEY = ''; localStorage.removeItem('lttx.adminKey'); sessionStorage.removeItem('lttx.adminKey');
+    $('#main').hidden = true; $('#loginCard').hidden = false;
+  }
+
+  $('#loginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    KEY = $('#adminKey').value.trim();
+    if (!KEY) return;
+    ($('#remember').checked ? localStorage : sessionStorage).setItem('lttx.adminKey', KEY);
+    $('#adminKey').value = ''; $('#loginMsg').textContent = 'Đang đăng nhập…';
+    load().then(() => { if (!$('#main').hidden) $('#loginMsg').textContent = ''; });
+  });
+
+  $('#addForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = e.submitter || $('#addForm button');
+    act(btn, async () => {
+      const j = await call({ action: 'addUnit', name: $('#unitName').value, pw: $('#unitPw').value });
+      $('#addMsg').className = 'msg ok'; $('#addMsg').textContent = `✓ Đã thêm "${j.unit.name}" — mật khẩu: ${j.unit.pw}`;
+      $('#unitName').value = ''; $('#unitPw').value = '';
+      await load();
+    }).then(() => {}, () => {});
+  });
+
+  $('#banner').addEventListener('click', (e) => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    const close = btn.dataset.act === 'close';
+    if (close && !confirm('Kết thúc chương trình? Mọi đơn vị sẽ bị khoá, không chụp/gửi ảnh được nữa. (Mở lại được bất cứ lúc nào.)')) return;
+    act(btn, async () => { await call({ action: 'setClosed', closed: close }); await load(); });
+  });
+
+  $('#list').addEventListener('click', (e) => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    const id = btn.closest('tr').dataset.id, u = DATA.units.find((x) => x.id === id);
+    if (!u) return;
+    const a = btn.dataset.act;
+    if (a === 'copy') {
+      const text = `Photobooth Xuân yêu thương – ${u.name}\nMở: ${APP}\nMật khẩu: ${u.pw}\n(Chỉ nhập 1 lần, máy tự nhớ.)\nHướng dẫn: ${APP}huong-dan.html`;
+      navigator.clipboard.writeText(text).then(() => { $('#listMsg').className = 'msg ok'; $('#listMsg').textContent = '✓ Đã chép lời nhắn cho ' + u.name + ' — dán vào Zalo/Messenger để gửi.'; },
+        () => prompt('Chép lời nhắn này:', text));
+      return;
+    }
+    if (a === 'toggle') return act(btn, async () => { await call({ action: 'setActive', id, active: u.active === false }); await load(); });
+    if (a === 'pw') {
+      const pw = prompt(`Mật khẩu mới cho "${u.name}" (để trống = tự tạo). Các máy đang dùng mật khẩu cũ sẽ bị khoá.`, '');
+      if (pw === null) return;
+      return act(btn, async () => { await call({ action: 'newPw', id, pw }); await load(); });
+    }
+    if (a === 'del') {
+      if (!confirm(`Xoá đơn vị "${u.name}"? Mật khẩu hết hiệu lực. Ảnh đã chụp trên Drive vẫn giữ.`)) return;
+      return act(btn, async () => { await call({ action: 'delUnit', id }); await load(); });
+    }
+  });
+
+  $('#btnReload').addEventListener('click', load);
+  $('#btnLogout').addEventListener('click', logout);
+  if (KEY) load();
+})();
+</script>
+</body>
+</html>

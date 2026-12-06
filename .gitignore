@@ -1,0 +1,9 @@
+# cấu hình riêng của máy / công cụ
+.claude/
+*.zip
+prints/
+Thumbs.db
+desktop.ini
+tools/share-link.txt
+tools/view-dir.txt
+tools/gd-link.txt
