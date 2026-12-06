@@ -1140,7 +1140,7 @@
      Chỉ người được cấp mật khẩu mới chụp được trên trang web công khai.
      Mật khẩu = khoá gửi ảnh của Apps Script (UPLOAD_KEY) — không nằm trong code; Apps Script tự kiểm tra.
      Laptop có trạm in (tools/gd-link.txt) hoặc máy đã mở link ?gd=… thì vào thẳng. */
-  const GD_EXEC = ''; // công khai (giống v/index.html)
+  const GD_EXEC = 'https://script.google.com/macros/s/AKfycbyaTeNoI8pg5HVnok9PG5UWmkp09YVp6lJUjQvPScGJfSKADyKlV2UwSRP52FBGmwXANw/exec'; // công khai (giống v/index.html)
   S.lockReady = false; // chờ dò trạm in xong mới quyết định có hỏi mật khẩu không
   const needLock = () => S.lockReady && !gdUrl();
 
