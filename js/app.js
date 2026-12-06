@@ -14,7 +14,7 @@
     captureMode: 'webcam', dccUrl: 'http://localhost:5513', liveSource: 'camera',
     countdownFirst: 5, countdown: 3, interval: 1.5, sound: true, music: true, sfx: true, musicVol: 50,
     eventName: '', eventDate: '', frameId: 'night', xuDoan: '',
-    copies: 1, printQuality: 'std', shareUrl: '', qrOnPrint: true, gdUrl: '', singleStrip: false, arBook: true, autoSave: false, saveRaw: false, idleSeconds: 20,
+    copies: 1, printQuality: 'std', shareUrl: '', qrOnPrint: true, gdUrl: '', singleStrip: false, arBook: true, fallFx: 'mix', autoSave: false, saveRaw: false, idleSeconds: 20,
   };
   const ls = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -476,6 +476,7 @@
       finally { $('#processing').classList.remove('on'); }
     } else {
       src = grabVideoFrame();
+      if (window.FallFx) FallFx.burn(src); // hoa mai / hoa đào đang rơi → vẽ vào ảnh
       // đang giơ đồ chơi → vẽ cuốn sách / trái tim vào ảnh chụp
       // bản Xuân: tắt hẳn hiệu ứng đồ chơi (ngôi sao / trái tim theo màu vàng, cam)
       src = cropToGuide(src); // camera dọc → giữ đúng vùng trong khung ngắm
@@ -1680,6 +1681,13 @@
 
     bind();
     applyLiveMode();
+    if (window.FallFx) FallFx.init({ // bản Xuân: hoa rơi nhẹ trên màn hình chụp
+      mode: () => settings.fallFx || 'mix',
+      enabled: () => S.screen === 'shoot' && !document.body.classList.contains('live-dcc') && settings.captureMode !== 'dcc',
+      getVideo: () => $('#live'),
+      isMirrored: () => !!settings.mirrorLive,
+      photoMirrored: () => !!settings.mirrorPhoto,
+    });
     if (false && window.BookLens) { // bản Xuân: tắt hẳn hiệu ứng đồ chơi
       BookLens.init({
         enabled: () => settings.arBook !== false && !document.body.classList.contains('live-dcc') && !(S.stream && S.stream._demo),

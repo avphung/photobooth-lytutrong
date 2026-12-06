@@ -550,3 +550,5 @@ body.shooting .help-chip { display: none; }
   .done-inner.with-photo > * { grid-column: 2; }
   .done-inner.with-photo .done-photo { grid-column: 1; grid-row: 1 / span 7; max-height: 86vh; margin: 0; }
 }
+/* bản Xuân: hoa rơi nhẹ trên màn hình chụp */
+#fallLayer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 5; }

@@ -2,8 +2,14 @@
    SỐ PHIÊN BẢN & LỊCH SỬ CẬP NHẬT
    Mỗi lần đưa lên web: tăng APP_VERSION và thêm 1 mục lên ĐẦU danh sách.
    ========================================================= */
-window.APP_VERSION = '1.0.1';
+window.APP_VERSION = '1.1.0';
 window.CHANGELOG = [
+  {
+    v: '1.1.0', date: '06/12/2026', items: [
+      'Hiệu ứng hoa mai vàng, hoa đào hồng rơi chậm, nhẹ nhàng trên màn hình chụp; hoa cũng được in vào ảnh đúng chỗ đang thấy.',
+      'Chọn kiểu hoa rơi (mai + đào, chỉ mai, chỉ đào) hoặc tắt trong Cài đặt ⚙ → mục Camera.',
+    ],
+  },
   {
     v: '1.0.1', date: '06/12/2026', items: [
       'Tắt hẳn hiệu ứng đồ chơi: đồ màu vàng / cam (ví dụ ly nước) không còn làm hiện ngôi sao hay trái tim trong ảnh.',
