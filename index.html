@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=1.0.0">
+  <link rel="stylesheet" href="css/style.css?v=1.0.1">
   <style id="pageStyle">@page { size: A5; margin: 0; }</style>
 </head>
 <body>
@@ -34,9 +34,6 @@
           <span class="choice-desc">In <b>3</b> tấm đẹp nhất</span>
         </button>
       </div>
-      <label class="xd-chip" title="Tên lớp được in trên khung ảnh">🏫 <span>Lớp</span>
-        <input id="homeXuDoan" type="text" maxlength="60" placeholder="Chạm để nhập tên lớp" autocomplete="off" enterkeyhint="done">
-      </label>
       <p class="home-event" id="homeEvent"></p>
       <button class="version-chip" id="btnVersion">Phiên bản <b id="appVersion">…</b> · Có gì mới?</button>
       <a class="help-chip" href="huong-dan.html" target="_blank" rel="noopener">📖 Hướng dẫn</a>
@@ -126,7 +123,7 @@
     <div class="done-inner">
       <div class="done-sun"></div>
       <h1>Cảm ơn bạn!</h1>
-      <p class="done-thanks">Cảm ơn bạn đã ghé Photobooth Xuân yêu thương của Trường THCS THSP Lý Tự Trọng.<br>Mong tấm ảnh hôm nay là một kỷ niệm đẹp của mùa Xuân.</p>
+      <p class="done-thanks">Cảm ơn bạn đã ghé Photobooth Xuân yêu thương của<br><b style="white-space:nowrap">Trường THCS THSP Lý Tự Trọng</b><br>Mong tấm ảnh hôm nay là một kỷ niệm đẹp của mùa Xuân.</p>
       <p id="doneWish" class="done-wish"></p>
       <img id="donePhoto" class="done-photo" alt="Ảnh vừa chụp" hidden>
       <p id="doneMsg" class="done-status">Ảnh của bạn đang được in…</p>
@@ -163,7 +160,7 @@
           <div id="camCtl" class="cam-ctl"></div>
           <label class="check"><input type="checkbox" data-k="mirrorLive"> Lật gương live view (như soi gương)</label>
           <label class="check"><input type="checkbox" data-k="mirrorPhoto"> Lật gương ảnh chụp</label>
-          <label class="check"><input type="checkbox" data-k="arBook"> ✨ Hiệu ứng đồ chơi: bồ cào vàng → ngôi sao, xẻng cam → trái tim (có trong ảnh in)</label>
+          
 
           <label>Cách chụp ảnh
             <select data-k="captureMode">
@@ -342,11 +339,11 @@
 
 <!-- tạo mã QR in trên ảnh (thiếu Internet thì ảnh in không có QR) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="js/version.js?v=1.0.0"></script>
-<script src="js/frames-classic.js?v=1.0.0"></script>
-<script src="js/frames.js?v=1.0.0"></script>
-<script src="js/booklens.js?v=1.0.0"></script>
-<script src="js/sound.js?v=1.0.0"></script>
-<script src="js/app.js?v=1.0.0"></script>
+<script src="js/version.js?v=1.0.1"></script>
+<script src="js/frames-classic.js?v=1.0.1"></script>
+<script src="js/frames.js?v=1.0.1"></script>
+<script src="js/booklens.js?v=1.0.1"></script>
+<script src="js/sound.js?v=1.0.1"></script>
+<script src="js/app.js?v=1.0.1"></script>
 </body>
 </html>

@@ -2,8 +2,15 @@
    SỐ PHIÊN BẢN & LỊCH SỬ CẬP NHẬT
    Mỗi lần đưa lên web: tăng APP_VERSION và thêm 1 mục lên ĐẦU danh sách.
    ========================================================= */
-window.APP_VERSION = '1.0.0';
+window.APP_VERSION = '1.0.1';
 window.CHANGELOG = [
+  {
+    v: '1.0.1', date: '06/12/2026', items: [
+      'Tắt hẳn hiệu ứng đồ chơi: đồ màu vàng / cam (ví dụ ly nước) không còn làm hiện ngôi sao hay trái tim trong ảnh.',
+      'Màn hình cuối: tên trường xuống dòng riêng.',
+      'Bỏ ô "Lớp" ở trang chính; tên lớp nhập trong Cài đặt ⚙.',
+    ],
+  },
   {
     v: '1.0.0', date: '06/12/2026', items: [
       'Photobooth Xuân yêu thương cho Trường THCS THSP Lý Tự Trọng (bản riêng, tách khỏi bản Giáng Sinh).',

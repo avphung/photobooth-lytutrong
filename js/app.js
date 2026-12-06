@@ -477,7 +477,7 @@
     } else {
       src = grabVideoFrame();
       // đang giơ đồ chơi → vẽ cuốn sách / trái tim vào ảnh chụp
-      if (settings.arBook !== false && window.BookLens) BookLens.composite(src, !!settings.mirrorPhoto);
+      // bản Xuân: tắt hẳn hiệu ứng đồ chơi (ngôi sao / trái tim theo màu vàng, cam)
       src = cropToGuide(src); // camera dọc → giữ đúng vùng trong khung ngắm
     }
     return { src, url: await makeThumb(src) };
@@ -1576,10 +1576,13 @@
     $('#btnFullscreen2').onclick = toggleFullscreen;
     $('#screen-settings').addEventListener('change', onSettingChange);
     // ô tên xứ đoàn ở trang chính: lưu ngay khi gõ, Enter để xong
+    // bản Xuân: đã bỏ ô "Lớp" ở trang chính, tên lớp nhập trong Cài đặt
     const hx = $('#homeXuDoan');
-    hx.addEventListener('input', () => { settings.xuDoan = hx.value; saveSettings(); });
-    hx.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') hx.blur(); });
-    hx.addEventListener('blur', () => { settings.xuDoan = hx.value.trim(); hx.value = settings.xuDoan; saveSettings(); });
+    if (hx) {
+      hx.addEventListener('input', () => { settings.xuDoan = hx.value; saveSettings(); });
+      hx.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') hx.blur(); });
+      hx.addEventListener('blur', () => { settings.xuDoan = hx.value.trim(); hx.value = settings.xuDoan; saveSettings(); });
+    }
     $('#btnRefreshCams').onclick = async () => { await listCameras(); toast('Đã quét lại thiết bị.'); };
     $('#btnDccDir').onclick = () => pickDir('dccDir', 'read');
     $('#btnOutDir').onclick = () => pickDir('outDir', 'readwrite');
@@ -1677,7 +1680,7 @@
 
     bind();
     applyLiveMode();
-    if (window.BookLens) {
+    if (false && window.BookLens) { // bản Xuân: tắt hẳn hiệu ứng đồ chơi
       BookLens.init({
         enabled: () => settings.arBook !== false && !document.body.classList.contains('live-dcc') && !(S.stream && S.stream._demo),
         getVideo: () => (S.screen === 'shoot' ? $('#live') : S.screen === 'home' ? $('#homeLive') : null),
